@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const api = ""; // Set to the deployed Kostali Books function URL after QA.
+const api = "https://lqufqszjotngjcxsnfrg.supabase.co/functions/v1/kostali-shop"; // Set to the deployed Kostali Books function URL after QA.
 const words={es:["Comprar directamente","eBook","Audiolibro","Pago seguro con Stripe","La compra no está disponible en este momento."],en:["Buy directly","eBook","Audiobook","Secure payment with Stripe","Purchases are currently unavailable."],fr:["Acheter directement","eBook","Livre audio","Paiement sécurisé Stripe","Achat temporairement indisponible."],de:["Direkt kaufen","eBook","Hörbuch","Sicher bezahlen mit Stripe","Kauf derzeit nicht verfügbar."],ar:["شراء مباشر","كتاب إلكتروني","كتاب صوتي","دفع آمن عبر Stripe","الشراء غير متاح حالياً."]};
 let products=[];
 function render(){
