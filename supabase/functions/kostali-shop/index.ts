@@ -1,10 +1,10 @@
 import Stripe from "npm:stripe@23.2.0";
 import { createClient } from "npm:@supabase/supabase-js@2";
 const env = (k: string) => Deno.env.get(k) || "";
-const stripe = new Stripe(env("STRIPE_RESTRICTED_KEY"), {apiVersion:"2026-11-18.endive" as Stripe.LatestApiVersion, httpClient: Stripe.createFetchHttpClient()});
+const stripe = new Stripe(env("STRIPE_RESTRICTED_KEY") || "unconfigured", {apiVersion:"2026-11-18.endive" as Stripe.LatestApiVersion, httpClient: Stripe.createFetchHttpClient()});
 const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), {auth:{persistSession:false}});
 const cryptoProvider = Stripe.createSubtleCryptoProvider();
-const base = env("SHOP_ORIGIN");
+const base = env("SHOP_ORIGIN") || "https://www.kostali.net";
 const bucket = db.storage.from("kostali-books");
 const enc = new TextEncoder();
 const hex = (b:ArrayBuffer) => [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
@@ -57,6 +57,11 @@ Deno.serve(async req=>{
  if(req.method==="OPTIONS") return new Response(null,{status:204,headers:cors});
  const route=new URL(req.url).pathname.split("/").filter(Boolean).pop();
  try {
+  // Fail closed until separately configured and explicitly enabled.
+  if(env("SHOP_ENABLED")!=="true" || !env("STRIPE_RESTRICTED_KEY") || !env("STRIPE_WEBHOOK_SECRET")) {
+   if(route==="catalog" && req.method==="GET") return json({products:[]});
+   return json({error:"store not ready"},503);
+  }
   if(route==="webhook" && req.method==="POST") {
    const sig=req.headers.get("stripe-signature");
    if(!sig || !env("STRIPE_WEBHOOK_SECRET")) return json({error:"signature required"},400);
