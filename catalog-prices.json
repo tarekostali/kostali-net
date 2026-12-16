@@ -1,0 +1,31 @@
+{
+  "currency": "eur",
+  "tax_behavior": "exclusive",
+  "status": "draft",
+  "products": [
+    {
+      "book": "danki",
+      "title": "¿Dónde está Danki?",
+      "ebook_cents": 299,
+      "audio_cents": 399
+    },
+    {
+      "book": "erizo",
+      "title": "El erizo, amigo de todos",
+      "ebook_cents": 299,
+      "audio_cents": 399
+    },
+    {
+      "book": "leon",
+      "title": "El león que curó un corazón y perdió su hogar",
+      "ebook_cents": 299,
+      "audio_cents": 399
+    },
+    {
+      "book": "hormiga",
+      "title": "La hormiga que abandonó su hogar",
+      "ebook_cents": 399,
+      "audio_cents": 499
+    }
+  ]
+}
