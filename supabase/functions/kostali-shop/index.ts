@@ -35,6 +35,7 @@ async function sendEmail(o:any) {
 async function fulfill(session:Stripe.Checkout.Session) {
  const id=session.metadata?.kostali_order;
  if(!id || session.mode!=="payment" || session.payment_status!=="paid") return;
+ if(!session.automatic_tax?.enabled || session.automatic_tax.status!=="complete") throw Error("tax calculation incomplete");
  const o=checked(await db.from("kostali_orders").select("*").eq("id",id).maybeSingle());
  if(!o || o.status==="revoked" || (o.stripe_session && o.stripe_session!==session.id)) return;
  const lines=await stripe.checkout.sessions.listLineItems(session.id,{limit:2});
@@ -84,25 +85,25 @@ Deno.serve(async req=>{
   if(route==="catalog" && req.method==="GET"){
    if(env("SHOP_ENABLED")!=="true") return json({products:[]});
    const products=checked(await db.from("kostali_products").select("sku,book,lang,format,title,amount_cents,currency").eq("enabled",true).eq("rights_confirmed",true));
-   return json({products});
+   return json({products:products.map(p=>({...p,tax_behavior:"exclusive"}))});
   }
   if(req.method!=="POST") return json({error:"not found"},404);
   if(Number(req.headers.get("content-length")||"0")>8192) return json({error:"request too large"},413);
   const raw=await req.text(); if(raw.length>8192)return json({error:"request too large"},413);
   const body=JSON.parse(raw);
   if(route==="checkout"){
-   if(env("SHOP_ENABLED")!=="true" || !["automatic","included-confirmed"].includes(env("STRIPE_TAX_MODE")) || !env("RESEND_API_KEY") || !env("SHOP_FROM_EMAIL") || env("DOWNLOAD_HMAC_SECRET").length<32) return json({error:"store not ready"},503);
+   if(env("SHOP_ENABLED")!=="true" || env("STRIPE_TAX_MODE")!=="automatic" || !env("RESEND_API_KEY") || !env("SHOP_FROM_EMAIL") || env("DOWNLOAD_HMAC_SECRET").length<32) return json({error:"store not ready"},503);
    if(typeof body.sku!=="string" || !/^[a-z0-9-]{1,80}$/.test(body.sku)) return json({error:"invalid product"},400);
    const p=checked(await db.from("kostali_products").select("*").eq("sku",body.sku).eq("enabled",true).eq("rights_confirmed",true).maybeSingle());
    if(!p) return json({error:"unavailable"},404);
    const price=await stripe.prices.retrieve(p.stripe_price);
-   if(!price.active || price.type!=="one_time" || price.currency!==p.currency || price.unit_amount!==p.amount_cents || price.tax_behavior!=="inclusive") return json({error:"price not ready"},409);
+   if(!price.active || price.type!=="one_time" || price.currency!==p.currency || price.unit_amount!==p.amount_cents || price.tax_behavior!=="exclusive") return json({error:"price not ready"},409);
    const parts=p.object_path.split("/"), name=parts.pop()!;
    const files=checked(await bucket.list(parts.join("/"),{search:name,limit:100}));
    if(!files.some(f=>f.name===name && f.id)) return json({error:"file not ready"},409);
    const token=random();
    const order=checked(await db.from("kostali_orders").insert({sku:p.sku,token_hash:await hash(token),title:p.title,lang:p.lang,stripe_price:p.stripe_price,amount_cents:p.amount_cents,currency:p.currency,object_path:p.object_path,filename:p.filename}).select("id").single());
-   const session=await stripe.checkout.sessions.create({mode:"payment",line_items:[{price:p.stripe_price,quantity:1}],metadata:{kostali_order:order.id},payment_intent_data:{metadata:{kostali_order:order.id}},success_url:urlFor(order.id,token,p.lang),cancel_url:base+"/?lang="+p.lang+"#libros",locale:p.lang==="ar"?"auto":p.lang,automatic_tax:{enabled:env("STRIPE_TAX_MODE")==="automatic"},integration_identifier:"kostali_books_fjkmwqaz"} as Stripe.Checkout.SessionCreateParams,{idempotencyKey:"kostali-"+order.id});
+   const session=await stripe.checkout.sessions.create({mode:"payment",line_items:[{price:p.stripe_price,quantity:1}],metadata:{kostali_order:order.id},payment_intent_data:{metadata:{kostali_order:order.id}},success_url:urlFor(order.id,token,p.lang),cancel_url:base+"/?lang="+p.lang+"#libros",locale:p.lang==="ar"?"auto":p.lang,automatic_tax:{enabled:true},integration_identifier:"kostali_books_fjkmwqaz"} as Stripe.Checkout.SessionCreateParams,{idempotencyKey:"kostali-"+order.id});
    checked(await db.from("kostali_orders").update({stripe_session:session.id}).eq("id",order.id));
    return json({url:session.url});
   }
