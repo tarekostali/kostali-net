@@ -131,7 +131,7 @@ var T = {
   skip:"Zum Inhalt springen", nav_books:"Bücher", nav_videos:"Videos", nav_about:"Über den Autor",
   photo_alt:"Tarek Kostali", eyebrow:"Illustrierte Geschichten für Kinder", name:"Tarek Kostali",
   tagline:"Fabeln mit Werten: Freundschaft, Vergebung und Familie. Zum gemeinsamen Lesen und Zuhören vor dem Einschlafen.",
-  langs_line:"Auf Spanisch, Arabisch, Englisch, Französisch – und bald auf Deutsch.", cta_books:"Zu den Büchern", cta_videos:"▶ Geschichten als Video",
+  langs_line:"Auf Spanisch, Arabisch, Englisch, Französisch und Deutsch.", cta_books:"Zu den Büchern", cta_videos:"▶ Geschichten als Video",
   values_h:"Werte", v1_t:"Freundschaft", v1_p:"Für die da sein, die mit dir gehen.", v2_t:"Vergebung", v2_p:"Das Herz öffnen und neu anfangen.", v3_t:"Familie", v3_p:"Der wahre Reichtum ist, zusammen zu sein.",
   books_h:"Die Bücher", books_p:"Illustrierte Fabeln zum Vorlesen, in der Familie.",
   leon_alt:"Cover: Der Löwe, der ein Herz heilte und sein Zuhause verlor", leon_tag:"4 bis 8 Jahre", leon_t:"Der Löwe, der ein Herz heilte und sein Zuhause verlor", leon_s:"Eine Fabel über Güte und Dankbarkeit",
@@ -149,7 +149,7 @@ var T = {
   play:"Video abspielen", v_leon_es:"Der Löwe, der ein Herz heilte", v_full_es:"Ganze Geschichte · Spanisch", v_danki:"Wo ist Danki?", v_full_ar:"Ganze Geschichte · Arabisch", v_short:"Der Löwe in einer Minute",
   channel:"Zum YouTube-Kanal", yt_note:"Die Videos werden erst von YouTube geladen, wenn du auf ▶ tippst.",
   about_h:"Über den Autor",
-  bio:"Tarek Kostali ist ein marokkanischer Autor, der in Katalonien lebt. Er schreibt Kinderfabeln über Werte wie Freundschaft, Vergebung und Familie und veröffentlicht sie auf Spanisch, Arabisch, Englisch und Französisch – bald auch auf Deutsch. Auf seinem YouTube-Kanal „Fábulas de Tarek“ erzählt er sie auch.",
+  bio:"Tarek Kostali ist ein marokkanischer Autor, der in Katalonien lebt. Er schreibt Kinderfabeln über Werte wie Freundschaft, Vergebung und Familie und veröffentlicht sie auf Spanisch, Arabisch, Englisch, Französisch und Deutsch. Auf seinem YouTube-Kanal „Fábulas de Tarek“ erzählt er sie auch.",
   chip1:"🇲🇦 Marokko → Katalonien", chip2:"📚 5 Sprachen", chip3:"▶ Fábulas de Tarek",
   _title:"Tarek Kostali · Fábulas de Tarek"
  },
