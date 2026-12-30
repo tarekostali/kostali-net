@@ -3,332 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tarek Kostali · Fábulas de Tarek</title>
-<meta name="description" content="Tarek Kostali, autor marroquí que vive en Cataluña. Fábulas infantiles ilustradas sobre la amistad, el perdón y la familia, en español, árabe, inglés y francés.">
-<meta property="og:title" content="Tarek Kostali · Fábulas de Tarek">
-<meta property="og:description" content="Fábulas ilustradas para niños sobre la amistad, el perdón y la familia. Libros y cuentos en vídeo.">
-<meta property="og:type" content="website">
+<meta name="theme-color" content="#101d1c">
+<meta name="description" content="Kostali. Un universo donde la curiosidad, la imaginación y las emociones no tienen fronteras.">
+<title>Kostali — Un universo por descubrir</title>
 <link rel="canonical" href="https://kostali.net/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Kostali · El universo de las historias">
+<meta property="og:description" content="Descubre los libros, audiolibros y vídeos de Tarek Kostali en cinco idiomas.">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://kostali.net/">
-<meta property="og:image" content="https://kostali.net/og.jpg">
-<meta name="theme-color" content="#f6a54b">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<meta property="og:image" content="https://kostali.net/kostali-v14/assets/portal.webp">
+
+<link rel="stylesheet" href="kostali-v14/style.css">
+<script src="kostali-v14/app.js" defer></script>
+<script src="kostali-v14/sample-data.js" defer></script>
+<script src="kostali-v14/worlds.js" defer></script>
+<script src="kostali-v14/author-book.js" defer></script>
+<script src="kostali-v14/butterfly.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#libros" data-i18n="skip">Saltar al contenido</a>
-
-<header class="bar">
-  <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">🦁</span><span data-i18n="brand">Fábulas de Tarek</span></a>
-  <div class="bar-end">
-    <div class="langs" role="group" aria-label="Idioma / Language">
-      <button type="button" data-lang="es" aria-pressed="true">ES</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
-      <button type="button" data-lang="de" aria-pressed="false">DE</button>
-      <button type="button" data-lang="ar" aria-pressed="false" lang="ar">ع</button>
-    </div>
-    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="cortina">
-      <span class="menu-label" data-i18n="menu">Menú</span>
-      <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
-    </button>
-  </div>
+<a class="skip" href="#inicio" data-t="skip">Saltar al contenido</a>
+<header class="top">
+<a class="brand" href="#inicio" aria-label="Kostali"><span class="emblem" aria-hidden="true"><i></i><b>✧</b></span><span class="brand-word">KOSTALI</span></a>
+<nav aria-label="Navegación" id="nav"><a href="#inicio" data-t="home" class="selected">Inicio</a><a href="#universo" data-t="universe">Nuestro universo</a><a href="#contacto" data-t="contact">Contacto</a></nav>
+<label class="locale"><span aria-hidden="true" class="globe">◎</span><select id="lang" aria-label="Idioma"><option value="es">Español</option><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option></select></label>
 </header>
-
-<div class="curtain" id="cortina" role="dialog" aria-modal="true" aria-label="Menú" data-i18n-aria="menu" aria-hidden="true">
- <div class="curtain-inner">
-  <div class="curtain-top">
-    <a class="curtain-brand" href="#inicio" data-jump><span aria-hidden="true">🦁</span> <span data-i18n="brand">Fábulas de Tarek</span></a>
-    <button type="button" class="curtain-close" aria-label="Cerrar menú" data-i18n-aria="menu_close">
-      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-  <nav class="curtain-nav" aria-label="Secciones" data-i18n-aria="sections">
-    <ul>
-      <li><a href="#libros" data-jump data-i18n="nav_books">Libros</a></li>
-      <li><a href="#videos" data-jump data-i18n="nav_videos">Vídeos</a></li>
-      <li><a href="#autor" data-jump data-i18n="nav_about">Sobre el autor</a></li>
-      <li><a href="#valores" data-jump data-i18n="values_h">Valores</a></li>
-    </ul>
-  </nav>
-  <div class="curtain-langs">
-    <div class="langs langs-curtain" role="group" aria-label="Idioma / Language">
-      <button type="button" data-lang="es" aria-pressed="true">Español</button>
-      <button type="button" data-lang="en" aria-pressed="false">English</button>
-      <button type="button" data-lang="fr" aria-pressed="false">Français</button>
-      <button type="button" data-lang="de" aria-pressed="false">Deutsch</button>
-      <button type="button" data-lang="ar" aria-pressed="false" lang="ar">العربية</button>
-    </div>
-  </div>
- </div>
-  <svg class="curtain-edge" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 L1440,0 L1440,14 C1380,40 1320,40 1260,14 C1200,40 1140,40 1080,14 C1020,40 960,40 900,14 C840,40 780,40 720,14 C660,40 600,40 540,14 C480,40 420,40 360,14 C300,40 240,40 180,14 C120,40 60,40 0,14 Z"/></svg>
-</div>
-
-<main>
-<section class="hero" id="inicio">
+<main id="inicio">
+<section class="hero" aria-labelledby="headline">
+  <div class="hero-image"></div><div class="hero-glow"></div><div class="particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="hero-inner">
-    <div class="hero-art">
-      <div class="arch">
-        <img src="img/art-leon-atardecer.webp" width="1000" height="1491" alt="" fetchpriority="high">
-      </div>
-      <img class="portrait" src="img/tarek.webp" width="720" height="960" alt="Tarek Kostali" data-i18n-alt="photo_alt">
+    <div class="hero-copy">
+      <div class="signature"><span class="mini-line"></span><span lang="ar">طارق القسطالي</span><span class="mini-line"></span></div>
+      <h1 id="headline"><span data-t="headline1">Hay mundos</span><span data-t="headline2">que aún no</span><em data-t="headline3">conoces.</em></h1>
+      <p data-t="intro">Un espacio donde la curiosidad se convierte en descubrimiento, y la imaginación no conoce fronteras.</p>
+      <a href="#universo" class="enter"><span data-t="enter">Explorar el universo</span><span class="enter-icon" aria-hidden="true">✧</span></a>
     </div>
-    <div class="hero-text">
-      <p class="eyebrow" data-i18n="eyebrow">Cuentos ilustrados para niños</p>
-      <h1 data-i18n="name">Tarek Kostali</h1>
-      <p class="tagline" data-i18n="tagline">Fábulas con valores: la amistad, el perdón y la familia. Para leer juntos y escuchar antes de dormir.</p>
-      <p class="langs-line" data-i18n="langs_line">En español, árabe, inglés y francés.</p>
-      <div class="cta">
-        <a class="btn btn-sun" href="#libros" data-i18n="cta_books">Ver los libros</a>
-        <a class="btn btn-ghost" href="#videos" data-i18n="cta_videos">▶ Cuentos en vídeo</a>
-      </div>
-    </div>
+    <div class="hero-art" aria-hidden="true"></div>
   </div>
-  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C240,10 480,100 720,55 C960,10 1200,90 1440,40 L1440,90 L0,90 Z"/></svg>
+  <div class="hero-base"><span class="hero-line"></span><span data-t="tagline">La imaginación no tiene fronteras</span><span class="hero-line"></span></div>
 </section>
-
-<section class="values" id="valores" aria-labelledby="values-h">
-  <h2 id="values-h" class="sr-only" data-i18n="values_h">Valores</h2>
-  <ul class="value-list">
-    <li class="value v1"><img src="img/art-amistad.webp" width="520" height="520" alt="" loading="lazy"><h3 data-i18n="v1_t">Amistad</h3><p data-i18n="v1_p">Cuidar de quien camina a tu lado.</p></li>
-    <li class="value v2"><img src="img/art-perdon.webp" width="520" height="520" alt="" loading="lazy"><h3 data-i18n="v2_t">Perdón</h3><p data-i18n="v2_p">Abrir el corazón y volver a empezar.</p></li>
-    <li class="value v3"><img src="img/art-familia.webp" width="520" height="520" alt="" loading="lazy"><h3 data-i18n="v3_t">Familia</h3><p data-i18n="v3_p">La verdadera riqueza es estar juntos.</p></li>
-  </ul>
-</section>
-
-<section class="books" id="libros" aria-labelledby="books-h">
-  <div class="section-head">
-    <h2 id="books-h" data-i18n="books_h">Los libros</h2>
-    <p data-i18n="books_p">Fábulas ilustradas para leer en voz alta, en familia.</p>
+<section class="portals" id="universo" aria-labelledby="portals-heading">
+  <header class="portal-heading"><span class="portal-star" aria-hidden="true">✧</span><h2 id="portals-heading" data-w="heading">Tres puertas, infinitos mundos.</h2><p data-w="intro">Elige cómo quieres vivir tu próxima historia.</p></header>
+  <div class="portal-grid">
+    <button class="portal-card portal-read" data-world-open="read" aria-expanded="false" aria-controls="world-room"><span class="portal-art"></span><span class="portal-info"><span class="portal-kind" data-w="read">Libros</span><strong data-w="readName">La biblioteca encantada</strong><span class="portal-enter"><span data-w="enter">Entrar</span> <span aria-hidden="true">↗</span></span></span></button>
+    <button class="portal-card portal-listen" data-world-open="listen" aria-expanded="false" aria-controls="world-room"><span class="portal-art"></span><span class="portal-info"><span class="portal-kind" data-w="listen">Audiolibros</span><strong data-w="listenName">El jardín de las voces</strong><span class="portal-enter"><span data-w="enter">Entrar</span> <span aria-hidden="true">↗</span></span></span></button>
+    <button class="portal-card portal-watch" data-world-open="watch" aria-expanded="false" aria-controls="world-room"><span class="portal-art"></span><span class="portal-info"><span class="portal-kind" data-w="watch">Vídeos</span><strong data-w="watchName">El teatro de las historias</strong><span class="portal-enter"><span data-w="enter">Entrar</span> <span aria-hidden="true">↗</span></span></span></button>
   </div>
-
-  <div class="books-subhead is-upcoming" id="proximamente" data-only="es"><span>Nueva novela · Tres camellos y un sueño</span></div>
-
-  <div class="book-group book-group-upcoming" data-only="es">
-    <article class="book book-novel book-camellos1" data-only="es">
-      <div class="cover-wrap"><span class="soon-badge soon-badge-novel">Ya disponible</span><img class="cover" data-cover="camellos1" data-langs="es" src="img/cover-camellos1-es.webp" width="640" height="1024" alt="Portada: Tres camellos y un sueño — Libro primero: El mar fue testigo" data-i18n-alt="camellos1_alt"></div>
-      <div class="book-body">
-        <p class="tag">Novela juvenil · Tapa blanda y eBook</p>
-        <h3 data-i18n="camellos1_t">Tres camellos y un sueño</h3>
-        <p class="sub" data-i18n="camellos1_s">Libro primero · El mar fue testigo</p>
-        <p data-i18n="camellos1_p">En Merzouga, Rayan, de dieciséis años, mira cada amanecer hacia el norte mientras su familia vive de alquilar tres camellos. Cuando corre la noticia de que la frontera de Ceuta está abierta, toma una decisión que cambiará su vida y pondrá a prueba el amor de su padre.</p>
-        <div class="buy" aria-labelledby="buy-camellos1">
-          <p class="buy-h" id="buy-camellos1" data-i18n="buy_h">Comprar</p>
-          <div class="buy-group" data-g="es" data-only="es">
-            <a class="btn btn-buy btn-amz" href="https://www.amazon.es/dp/B0HYB1KN3W" target="_blank" rel="noopener"><span class="store">Amazon</span> <span data-i18n="pb_es">Tapa blanda</span></a>
-            <a class="btn btn-buy btn-amz" href="https://www.amazon.es/s?k=Tres+camellos+y+un+sue%C3%B1o+Tarek+Kostali&amp;i=digital-text" target="_blank" rel="noopener"><span class="store">Amazon</span> <span>Buscar eBook Kindle</span></a>
+  <section id="world-room" class="world-room" hidden aria-labelledby="room-heading">
+    <div class="room-top"><div><span class="room-eyebrow" data-w="sample">Selección de ejemplo</span><h2 id="room-heading" tabindex="-1"></h2><p id="room-description"></p></div><button id="room-close" type="button" aria-label="Cerrar" data-w-title="close">×</button></div>
+    <div id="room-content"></div>
+  </section>
+</section>
+<section class="world" id="identidad" aria-labelledby="world-head">
+  <div class="world-copy">
+    <div class="world-symbol" aria-hidden="true"><span>✧</span></div>
+    <h2 id="world-head"><span data-t="world1">Todo empieza</span><em data-t="world2">con una chispa.</em></h2>
+    <p data-t="worldText">Kostali nace de un deseo sencillo: despertar esa parte de nosotros que nunca deja de imaginar. Un lugar para mirar más allá de lo evidente, descubrir nuevas perspectivas y sentir algo diferente.</p>
+  </div>
+  <div class="world-image" role="img" aria-label="Un bosque nocturno iluminado por pequeñas luces doradas"></div>
+  <div class="world-bottom" aria-hidden="true"><span>✧</span></div>
+</section>
+<section class="author-chapter" id="autor" aria-labelledby="author-title">
+  <div class="author-sticky">
+    <div class="author-heading"><span class="author-spark" aria-hidden="true">✧</span><h2 id="author-title" data-bk="heading">Detrás de cada historia</h2></div>
+    <div class="book-stage">
+      <div class="book-volume">
+        <div class="book-base">
+          <div class="book-page right-page">
+            <div class="page-inner author-bio"><span class="page-eyebrow" data-bk="about">Sobre el autor</span><h3 id="book-author-name">Tarek Kostali</h3><span class="book-rule" aria-hidden="true"></span><p id="book-bio">Tarek Kostali es un autor marroquí que vive en Cataluña. Escribe fábulas infantiles sobre valores como la amistad, el perdón y la familia, y las publica en español, árabe, inglés y francés. También las cuenta en su canal de YouTube «Fábulas de Tarek».</p></div>
+            <span class="page-corner" aria-hidden="true">✧</span>
           </div>
-        </div>
-      </div>
-    </article>
-
-    <article class="book book-novel book-camellos2" data-only="es">
-      <div class="cover-wrap"><span class="soon-badge soon-badge-novel" data-i18n="soon_novel">Próximamente</span><img class="cover" data-cover="camellos2" data-langs="es" src="img/cover-camellos2-es.webp" width="640" height="1024" alt="Portada: Tres camellos y un sueño — Libro segundo: El sueño español" data-i18n-alt="camellos2_alt" loading="lazy"></div>
-      <div class="book-body">
-        <p class="tag" data-i18n="camellos_tag">Novela juvenil · Libro y audiolibro · 2027</p>
-        <h3 data-i18n="camellos2_t">Tres camellos y un sueño</h3>
-        <p class="sub" data-i18n="camellos2_s">Libro segundo · El sueño español</p>
-        <p data-i18n="camellos2_p">Para cumplir la promesa hecha frente al mar, Rachid lo sacrifica todo para que su hijo llegue a España. Entre Barbate, Málaga y Barcelona, Rayan descubrirá el miedo, la solidaridad inesperada y que los sueños verdaderos se construyen paso a paso.</p>
-        <div class="buy buy-soon" aria-labelledby="soon-camellos2">
-          <p class="buy-h" id="soon-camellos2" data-i18n="soon_novel_h">Lanzamiento</p>
-          <div class="soon-actions">
-            <span class="btn btn-soon-pill" aria-disabled="true" data-i18n="soon_novel_btn">Próximamente · 2027</span>
-          </div>
-        </div>
-      </div>
-    </article>
-  </div>
-
-  <div class="books-subhead" data-only="es"><span data-i18n="catalog_h">Ya disponibles · Fábulas ilustradas</span></div>
-
-  <div class="book-group book-group-catalog">
-  <article class="book book-leon" data-only="es en fr ar de">
-    <div class="cover-wrap"><img class="cover" data-cover="leon" data-langs="es en fr ar de" src="img/cover-leon-es.webp" width="640" height="960" alt="Portada: El león que curó un corazón y perdió su hogar" data-i18n-alt="leon_alt"></div>
-    <div class="book-body">
-      <p class="tag" data-i18n="leon_tag">De 4 a 8 años</p>
-      <h3 data-i18n="leon_t">El león que curó un corazón y perdió su hogar</h3>
-      <p class="sub" data-i18n="leon_s">Una fábula sobre la bondad y la gratitud</p>
-      <p data-i18n="leon_p">Una noche de tormenta, el león Trueno encuentra a Ámbar, una leona herida, y la cuida hasta que vuelve a ser fuerte. De su amor nacen Sol y Chispa… Una historia tierna sobre la bondad, la gratitud y el amor de un padre.</p>
-      <div class="buy" aria-labelledby="buy-leon">
-        <p class="buy-h" id="buy-leon" data-i18n="buy_h">Comprar</p>
-        <div class="buy-group" data-g="es" data-only="es">
-          <a class="btn btn-buy btn-amz" href="https://www.amazon.es/dp/B0HP76F7GW" target="_blank" rel="noopener"><span class="store">Amazon</span> <span data-i18n="kindle">Kindle</span></a>
-          <a class="btn btn-buy btn-amz" href="https://www.amazon.es/dp/B0HP5NMF92" target="_blank" rel="noopener"><span class="store">Amazon</span> <span data-i18n="pb_es">Tapa blanda</span></a>
-          <a class="btn btn-buy btn-kobo" href="https://www.kobo.com/es/es/ebook/el-leon-que-curo-un-corazon-y-perdio-su-hogar" target="_blank" rel="noopener"><span class="store">Kobo</span> <span data-i18n="ebook">eBook</span></a>
-        </div>
-        <div class="buy-group" data-g="en" data-only="en">
-          <a class="btn btn-buy btn-amz" href="https://www.amazon.com/dp/B0HP6ZL58C" target="_blank" rel="noopener"><span class="store">Amazon</span> <span data-i18n="kindle">Kindle</span></a>
-          <a class="btn btn-buy btn-amz" href="https://www.amazon.com/dp/B0HP5LDNWR" target="_blank" rel="noopener"><span class="store">Amazon</span> <span data-i18n="pb_es">Tapa blanda</span></a>
-          <a class="btn btn-buy btn-kobo" href="https://www.kobo.com/us/en/ebook/the-lion-who-healed-a-heart" target="_blank" rel="noopener"><span class="store">Kobo</span> <span data-i18n="ebook">eBook</span></a>
-        </div>
-        <div class="buy-group" data-g="fr" data-only="fr">
-          <a class="btn btn-buy btn-amz" href="https://www.amazon.fr/dp/B0HP843LQ3" target="_blank" rel="noopener"><span class="store">Amazon</span> <span data-i18n="kindle">Kindle</span></a>
-          <a class="btn btn-buy btn-amz" href="https://www.amazon.fr/dp/B0HP828B65" target="_blank" rel="noopener"><span class="store">Amazon</span> <span data-i18n="pb_es">Tapa blanda</span></a>
-        </div>
-        <div class="buy-group" data-g="ar" data-only="ar">
-          <a class="btn btn-buy btn-kobo" href="https://www.kobo.com/es/es/ebook/0462sDVrDDyw-j_HYtLTkQ" target="_blank" rel="noopener"><span class="store">Kobo</span> <span data-i18n="ebook">eBook</span></a>
-        </div>
-        <div class="buy-group" data-g="de" data-only="de" hidden>
-          <a class="btn btn-buy" href="https://www.thalia.de/shop/home/artikeldetails/A1083238347" target="_blank" rel="noopener"><span class="store">tolino · Thalia</span> <span data-i18n="ebook">eBook</span></a>
+          <div class="book-cover"><div class="cover-front" aria-hidden="true"><div class="cover-frame"><span class="cover-emblem">✧</span><span class="cover-brand">KOSTALI</span><span class="cover-arabic" data-bk="signature">Tarek Kostali</span><span class="cover-title" data-bk="cover">El autor</span><span class="cover-ornament">✦</span></div></div><div class="cover-back book-page left-page"><div class="page-inner portrait-page"><div class="portrait-frame"><img src="kostali-v14/assets/tarek.webp" alt="Retrato de Tarek Kostali" id="book-photo" width="720" height="960" loading="lazy"></div><span class="portrait-name" data-bk="signature">Tarek Kostali</span><span class="portrait-ornament">✧</span></div></div></div>
         </div>
       </div>
     </div>
-  </article>
-
-  <article class="book book-hormiga" data-only="es en fr de">
-    <div class="cover-wrap"><img class="cover" data-cover="hormiga" data-langs="es en fr de" src="img/cover-hormiga-es.webp" width="640" height="1024" alt="Portada: La hormiga que abandonó su hogar" data-i18n-alt="hormiga_alt"></div>
-    <div class="book-body">
-      <p class="tag" data-i18n="hormiga_tag">Inspirada en una historia real · Jóvenes y adultos</p>
-      <h3 data-i18n="hormiga_t">La hormiga que abandonó su hogar</h3>
-      <p class="sub" data-i18n="hormiga_s">El precio de perseguir un sueño</p>
-      <p data-i18n="hormiga_p">Alma, una pequeña hormiga con una imaginación enorme, lo deja todo para perseguir su sueño en Corona de Cristal, la colonia del otro lado del río. Una fábula sobre la ambición, la dignidad y el valor de volver a empezar.</p>
-      <div class="buy" aria-labelledby="buy-hormiga">
-        <p class="buy-h" id="buy-hormiga" data-i18n="buy_h">Comprar</p>
-        <div class="buy-group" data-g="es" data-only="es">
-          <a class="btn btn-buy btn-amz" href="https://www.amazon.es/dp/B0HP82J6M5" target="_blank" rel="noopener"><span class="store">Amazon</span> <span data-i18n="kindle">Kindle</span></a>
-          <a class="btn btn-buy btn-amz" href="https://www.amazon.es/dp/B0HP83PWCL" target="_blank" rel="noopener"><span class="store">Amazon</span> <span data-i18n="pb_es">Tapa blanda</span></a>
-          <a class="btn btn-buy btn-kobo" href="https://www.kobo.com/es/es/ebook/la-hormiga-que-abandono-su-hogar" target="_blank" rel="noopener"><span class="store">Kobo</span> <span data-i18n="ebook">eBook</span></a>
-        </div>
-        <div class="buy-group" data-g="en" data-only="en">
-          <a class="btn btn-buy btn-amz" href="https://www.amazon.com/dp/B0HPZP96NB" target="_blank" rel="noopener"><span class="store">Amazon</span> <span data-i18n="kindle">Kindle</span></a>
-          <a class="btn btn-buy btn-amz" href="https://www.amazon.com/dp/B0HQ16CFZ5" target="_blank" rel="noopener"><span class="store">Amazon</span> <span data-i18n="pb_es">Tapa blanda</span></a>
-          <a class="btn btn-buy btn-kobo" href="https://www.kobo.com/us/en/ebook/the-ant-who-left-home" target="_blank" rel="noopener"><span class="store">Kobo</span> <span data-i18n="ebook">eBook</span></a>
-        </div>
-        <div class="buy-group" data-g="fr" data-only="fr">
-          <a class="btn btn-buy btn-amz" href="https://www.amazon.fr/dp/B0HPZYGVSG" target="_blank" rel="noopener"><span class="store">Amazon</span> <span data-i18n="kindle">Kindle</span></a>
-          <a class="btn btn-buy btn-amz" href="https://www.amazon.fr/dp/B0HPZWPN8P" target="_blank" rel="noopener"><span class="store">Amazon</span> <span data-i18n="pb_es">Tapa blanda</span></a>
-          <a class="btn btn-buy btn-kobo" href="https://www.kobo.com/fr/fr/ebook/la-fourmi-qui-quitta-son-foyer" target="_blank" rel="noopener"><span class="store">Kobo</span> <span data-i18n="ebook">eBook</span></a>
-        </div>
-        <div class="buy-group" data-g="de" data-only="de" hidden>
-          <a class="btn btn-buy" href="https://www.thalia.de/shop/home/artikeldetails/A1083237640" target="_blank" rel="noopener"><span class="store">tolino · Thalia</span> <span data-i18n="ebook">eBook</span></a>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <article class="book book-danki" data-only="es en ar de">
-    <div class="cover-wrap"><img class="cover" data-cover="danki" data-langs="es en fr ar de" src="img/cover-danki-es.webp" width="640" height="960" alt="Portada: ¿Dónde está Danki?" data-i18n-alt="danki_alt"></div>
-    <div class="book-body">
-      <p class="tag" data-i18n="danki_tag">De 3 a 8 años</p>
-      <h3 data-i18n="danki_t">¿Dónde está Danki?</h3>
-      <p class="sub" data-i18n="danki_s">Un cuento sobre la familia y la amistad</p>
-      <p data-i18n="danki_p">Cada mañana, el burro Danki lleva a Leo a la escuela por un largo camino de piedras. Pero un día, al salir de clase, Danki no está… Un cuento tierno sobre la familia, la amistad con los animales y la verdadera riqueza: estar juntos.</p>
-      <div class="buy" aria-labelledby="buy-danki">
-        <p class="buy-h" id="buy-danki" data-i18n="buy_h">Comprar</p>
-        <div class="buy-group" data-g="es" data-only="es">
-          <a class="btn btn-buy btn-amz" href="https://www.amazon.es/dp/B0HQWR44GY" target="_blank" rel="noopener"><span class="store">Amazon</span> <span data-i18n="kindle">Kindle</span></a>
-          <a class="btn btn-buy btn-amz" href="https://www.amazon.es/dp/B0HQX629B4" target="_blank" rel="noopener"><span class="store">Amazon</span> <span data-i18n="pb_es">Tapa blanda</span></a>
-          <a class="btn btn-buy btn-kobo" href="https://www.kobo.com/es/es/ebook/donde-esta-danki" target="_blank" rel="noopener"><span class="store">Kobo</span> <span data-i18n="ebook">eBook</span></a>
-        </div>
-        <div class="buy-group" data-g="en" data-only="en">
-          <a class="btn btn-buy btn-amz" href="https://www.amazon.com/dp/B0HQX6TG5V" target="_blank" rel="noopener"><span class="store">Amazon</span> <span data-i18n="kindle">Kindle</span></a>
-          <a class="btn btn-buy btn-amz" href="https://www.amazon.com/dp/B0HQX43YZF" target="_blank" rel="noopener"><span class="store">Amazon</span> <span data-i18n="pb_es">Tapa blanda</span></a>
-          <a class="btn btn-buy btn-kobo" href="https://www.kobo.com/us/en/ebook/where-is-danki" target="_blank" rel="noopener"><span class="store">Kobo</span> <span data-i18n="ebook">eBook</span></a>
-        </div>
-        <div class="buy-group" data-g="ar" data-only="ar">
-          <a class="btn btn-buy btn-kobo" href="https://www.kobo.com/es/es/ebook/mlo8l-Mn2DeiZizU37x_Dg" target="_blank" rel="noopener"><span class="store">Kobo</span> <span data-i18n="ebook">eBook</span></a>
-        </div>
-        <div class="buy-group" data-g="de" data-only="de" hidden>
-          <a class="btn btn-buy" href="https://www.thalia.de/shop/home/artikeldetails/A1083237641" target="_blank" rel="noopener"><span class="store">tolino · Thalia</span> <span data-i18n="ebook">eBook</span></a>
-        </div>
-        <a class="btn btn-ghost-dark btn-watch" href="#videos" data-i18n="watch_story">▶ Ver el cuento en vídeo</a>
-      </div>
-    </div>
-  </article>
-  <article class="book book-erizo" data-only="es en fr de">
-    <div class="cover-wrap"><img class="cover" data-cover="erizo" data-langs="es en fr ar de" src="img/cover-erizo-es.webp" width="640" height="828" alt="Portada: El erizo amigo de todos" data-i18n-alt="erizo_alt" loading="lazy"></div>
-    <div class="book-body">
-      <p class="tag" data-i18n="erizo_tag">De 3 a 6 años</p>
-      <h3 data-i18n="erizo_t">El erizo amigo de todos</h3>
-      <p class="sub" data-i18n="erizo_s">Un cuento sobre la amistad y los límites</p>
-      <p data-i18n="erizo_p">Al erizo Nico le encanta dar abrazos, pero con sus amigos aprende algo muy importante: mi cuerpo es mío, antes de abrazar se pregunta, y un «no» se respeta.</p>
-      <div class="buy" aria-labelledby="buy-erizo">
-        <p class="buy-h" id="buy-erizo" data-i18n="buy_h">Comprar</p>
-        <div class="buy-group" data-g="es" data-only="es">
-          <a class="btn btn-buy btn-amz" href="https://www.amazon.es/dp/B0HVKZPBBV" target="_blank" rel="noopener"><span class="store">Amazon</span> <span data-i18n="kindle">Kindle</span></a>
-          <a class="btn btn-buy btn-amz" href="https://www.amazon.es/dp/B0HVP1MH4M" target="_blank" rel="noopener"><span class="store">Amazon</span> <span data-i18n="pb_es">Tapa blanda</span></a>
-          <a class="btn btn-buy btn-kobo" href="https://www.kobo.com/es/es/ebook/el-erizo-amigo-de-todos" target="_blank" rel="noopener"><span class="store">Kobo</span> <span data-i18n="ebook">eBook</span></a>
-        </div>
-        <div class="buy-group" data-g="en" data-only="en">
-          <a class="btn btn-buy btn-kobo" href="https://www.kobo.com/us/en/ebook/the-hedgehog-who-was-everyone-s-friend" target="_blank" rel="noopener"><span class="store">Kobo</span> <span data-i18n="ebook">eBook</span></a>
-        </div>
-        <div class="buy-group" data-g="fr" data-only="fr">
-          <a class="btn btn-buy btn-kobo" href="https://www.kobo.com/fr/fr/ebook/le-herisson-ami-de-tous" target="_blank" rel="noopener"><span class="store">Kobo</span> <span data-i18n="ebook">eBook</span></a>
-        </div>
-        <div class="buy-group" data-g="de" data-only="de" hidden>
-          <a class="btn btn-buy" href="https://www.thalia.de/shop/home/artikeldetails/A1083238359" target="_blank" rel="noopener"><span class="store">tolino · Thalia</span> <span data-i18n="ebook">eBook</span></a>
-        </div>
-      </div>
-    </div>
-  </article>
+    <div class="author-actions"><span class="book-scroll-note" data-bk="scroll" aria-hidden="true">Desliza para abrir el libro</span><a class="book-return" href="#inicio" data-bk="back">Volver a la portada</a></div>
   </div>
 </section>
-
-<section class="quote" aria-label="Moraleja">
-  <figure>
-    <blockquote data-i18n="quote">«Ser fuerte no es rugir más alto, sino cuidar de los que quieres.»</blockquote>
-    <figcaption data-i18n="quote_src">El león que curó un corazón</figcaption>
-  </figure>
-</section>
-
-<section class="videos" id="videos" aria-labelledby="videos-h">
-  <div class="section-head">
-    <h2 id="videos-h" data-i18n="videos_h">Cuentos en vídeo</h2>
-    <p data-i18n="videos_p">En el canal de YouTube «Fábulas de Tarek» los cuentos cobran vida, con voz y música.</p>
-  </div>
-  <div class="lang-empty" data-only="en fr de" hidden>
-    <p data-i18n="videos_soon">Muy pronto, los cuentos en vídeo en este idioma.</p>
-  </div>
-  <div class="video-grid">
-    <figure class="video" data-only="es">
-      <a class="yt" href="https://youtu.be/k_cxz2e8Beg" data-yt="k_cxz2e8Beg" target="_blank" rel="noopener">
-        <img src="img/v-leon-es.webp" width="960" height="540" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="sr-only" data-i18n="play">Reproducir vídeo</span>
-      </a>
-      <figcaption><strong data-i18n="v_leon_es">El león que curó un corazón</strong> <span data-i18n="v_full_es">Cuento completo · Español</span></figcaption>
-    </figure>
-    <figure class="video" data-only="es">
-      <a class="yt" href="https://youtu.be/2cnb-zmnQe8" data-yt="2cnb-zmnQe8" target="_blank" rel="noopener">
-        <img src="img/v-danki.webp" width="960" height="540" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="sr-only" data-i18n="play">Reproducir vídeo</span>
-      </a>
-      <figcaption><strong data-i18n="v_danki">¿Dónde está Danki?</strong> <span data-i18n="v_full_es">Cuento completo · Español</span></figcaption>
-    </figure>
-    <figure class="video" data-only="ar" hidden>
-      <a class="yt" href="https://youtu.be/ftF6ymAzdi8" data-yt="ftF6ymAzdi8" target="_blank" rel="noopener">
-        <img src="img/v-leon-ar.webp" width="960" height="540" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="sr-only" data-i18n="play">Reproducir vídeo</span>
-      </a>
-      <figcaption><strong lang="ar">الأسد الذي شفى قلبًا</strong> <span data-i18n="v_full_ar">Cuento completo · Árabe</span></figcaption>
-    </figure>
-    <figure class="video video-short" data-only="es">
-      <a class="yt yt-short" href="https://youtube.com/shorts/q-klBW4cpNc" data-yt="q-klBW4cpNc" data-short="1" target="_blank" rel="noopener">
-        <img src="img/v-short.webp" width="540" height="960" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="sr-only" data-i18n="play">Reproducir vídeo</span>
-      </a>
-      <figcaption><strong>Short</strong> <span data-i18n="v_short">El león, en un minuto</span></figcaption>
-    </figure>
-  </div>
-  <p class="channel"><a class="btn btn-yt" href="https://www.youtube.com/@FabulasDeTarek" target="_blank" rel="noopener" data-i18n="channel">Ver el canal en YouTube</a></p>
-  <p class="note" data-i18n="yt_note">Los vídeos se cargan desde YouTube solo cuando pulsas ▶.</p>
-</section>
-
-<section class="about" id="autor" aria-labelledby="about-h">
-  <div class="about-inner">
-    <img class="about-photo" src="img/tarek.webp" width="720" height="960" alt="Tarek Kostali" data-i18n-alt="photo_alt" loading="lazy">
-    <div class="about-text">
-      <h2 id="about-h" data-i18n="about_h">Sobre el autor</h2>
-      <p class="bio" data-i18n="bio">Tarek Kostali es un autor marroquí que vive en Cataluña. Escribe fábulas infantiles sobre valores como la amistad, el perdón y la familia, y las publica en español, árabe, inglés y francés. También las cuenta en su canal de YouTube «Fábulas de Tarek».</p>
-      <ul class="chips">
-        <li data-i18n="chip1">🇲🇦 Marruecos → Cataluña</li>
-        <li data-i18n="chip2">📚 4 idiomas</li>
-        <li data-i18n="chip3">▶ Fábulas de Tarek</li>
-      </ul>
-    </div>
-  </div>
+<section class="final-scene" id="contacto">
+  <div class="final-seal" aria-hidden="true"><span class="emblem"><i></i><b>✧</b></span></div>
+  <h2 data-t="connect">Sigamos imaginando.</h2>
+  <p data-t="connectText">¿Tienes una idea, una pregunta o algo que compartir?</p>
+  <a class="contact-button" href="mailto:support@kostali.net" data-t="write">Escríbenos</a>
 </section>
 </main>
-
-<footer class="foot">
-  <p class="foot-brand">Fábulas de Tarek</p>
-  <p>© 2026 Tarek Kostali</p>
-</footer>
-<script src="app.js" defer></script>
+<footer><a href="#inicio" class="brand footer-brand"><span class="emblem"><i></i><b>✧</b></span><span class="brand-word">KOSTALI</span></a><span>© 2026 Tarek Kostali</span><a href="mailto:support@kostali.net">support@kostali.net</a></footer>
+<div class="assistant-wrap"><button id="orb" aria-label="Asistente" aria-expanded="false" aria-controls="guide"><span class="orb-inner">∞</span><span class="orb-flight" aria-hidden="true"><span class="butterfly"><span class="butterfly-wing butterfly-wing-left"></span><span class="butterfly-wing butterfly-wing-right"></span><span class="butterfly-body"></span></span></span></button><span id="orb-label" data-t="guide">Asistente</span></div>
+<div id="chat-shade" class="chat-shade" hidden></div>
+<aside id="guide" class="guide crystal-chat" role="dialog" aria-modal="false" aria-labelledby="guide-title" hidden>
+  <div class="chat-aurora" aria-hidden="true"></div>
+  <div class="chat-top">
+    <div class="chat-brand"><span class="chat-mark" aria-hidden="true">∞</span><div><strong id="guide-title">Kostali</strong><small data-t="chatTag">Asistente de navegación</small></div></div>
+    <div class="chat-tools"><button id="reset-chat" type="button" aria-label="Nueva conversación" title="Nueva conversación"><span aria-hidden="true">↻</span></button><button id="close-guide" type="button" aria-label="Cerrar"><span aria-hidden="true">×</span></button></div>
+  </div>
+  <div class="chat-body" id="chat-scroll">
+    <div class="chat-welcome" id="chat-welcome">
+      <div class="chat-orb-display" aria-hidden="true"><div class="chat-orbit"></div><div class="chat-orb"><span>∞</span><i></i></div></div>
+      <h2 data-t="chatHeadline">Hola, estoy aquí para ti.</h2>
+      <p data-t="chatWelcome">¿Qué te gustaría descubrir en Kostali?</p>
+    </div>
+    <div id="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+    <div id="chat-quick" class="chat-quick">
+      <button type="button" data-intent="universe"><span class="prompt-icon" aria-hidden="true">✧</span><span data-t="promptUniverse">Descubrir el universo</span><span class="prompt-chevron" aria-hidden="true">›</span></button>
+      <button type="button" data-intent="about"><span class="prompt-icon" aria-hidden="true">∞</span><span data-t="promptAbout">¿Qué es Kostali?</span><span class="prompt-chevron" aria-hidden="true">›</span></button>
+      <button type="button" data-intent="contact"><span class="prompt-icon" aria-hidden="true">✉</span><span data-t="promptContact">Contactar con Kostali</span><span class="prompt-chevron" aria-hidden="true">›</span></button>
+    </div>
+  </div>
+  <div class="chat-bottom">
+    <form id="chat-form" class="chat-form"><input id="chat-input" type="text" autocomplete="off" maxlength="240" aria-label="Escribe tu mensaje" placeholder="Escribe tu mensaje…"><button id="chat-send" type="submit" disabled aria-label="Enviar mensaje"><span aria-hidden="true">↑</span></button></form>
+    <p class="chat-disclosure" data-t="chatDisclosure">Guía interactiva · respuestas predefinidas</p>
+  </div>
+</aside>
 </body>
 </html>
